@@ -3,27 +3,37 @@ import threading
 import time
 import random
 import sys
+import signal
 
 # DDBoat 17 (Server)
 def handle_client(conn, addr, gps):
     print("Connection established with {}".format(addr))
 
-    while True:
-        rmc_ok,rmc_data=gps.read_rmc_non_blocking()
+    rmc_ok = False
+    while not rmc_ok:
+        rmc_ok, rmc_data = gps.read_rmc_non_blocking()
         if rmc_ok:
-            gps_position = "%f;%s;%f;%s\0"%(rmc_data[0],rmc_data[1],rmc_data[2],rmc_data[3])
+            gps_position = "%f;%s;%f;%s\0" % (rmc_data[0], rmc_data[1], rmc_data[2], rmc_data[3])
             break
+        time.sleep(0.1)
     
     try:
         while True:
-            # Simulated GPS coordinates
-            rmc_ok,rmc_data=gps.read_rmc_non_blocking()
-            if rmc_ok:
-                gps_position = "%f;%s;%f;%s\0"%(rmc_data[0],rmc_data[1],rmc_data[2],rmc_data[3])
-            conn.sendall(gps_position.encode())
-            print("Sent GPS Position to {}: {}".format(addr, gps_position))
-            
-            time.sleep(1)  # Simulate position update interval
+            rmc_ok = False
+            while not rmc_ok:
+                rmc_ok, rmc_data = gps.read_rmc_non_blocking()
+                print ("RMC Data",rmc_data,rmc_ok)
+                if rmc_ok:
+                    gps_position = "%f;%s;%f;%s\0" % (rmc_data[0], rmc_data[1], rmc_data[2], rmc_data[3])
+                    break
+                time.sleep(0.1)            
+            try:
+                conn.sendall(gps_position.encode())
+                print("Sent GPS Position to {}: {}".format(addr, gps_position))
+            except (socket.error, BrokenPipeError):
+                print("Client {} disconnected unexpectedly.".format(addr))
+                break  # Exit loop when client disconnects
+            time.sleep(0.01)  # save computations
     except Exception as e:
         print("Server error with {}: {}".format(addr, e))
     finally:
@@ -49,14 +59,21 @@ def robot2_client_loop(server_ip):
     client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     client_socket.connect((server_ip, 5000))
     print("Connected to DDBoat 17 (Server)")
+
+    # def signal_handler(sig, frame):
+    #     print("Closing client connection gracefully...")
+    #     client_socket.close()
+    #     sys.exit(0)
     
+    # signal.signal(signal.SIGINT, signal_handler)
+
     try:
         while True:
             data = client_socket.recv(1024).decode()
             if not data:
                 break
             print("Received GPS Position from DDBoat 17: {}".format(data))
-            time.sleep(1)
+            time.sleep(0.01)
     except Exception as e:
         print("Client error: {}".format(e))
     finally:
@@ -67,6 +84,14 @@ def robot2_client_onetime(server_ip):
     client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     client_socket.connect((server_ip, 5000))
     print("Connected to DDBoat 17 (Server)")
+
+    # def signal_handler(sig, frame):
+    #     print("Closing client connection gracefully...")
+    #     client_socket.close()
+    #     sys.exit(0)
+    
+    # signal.signal(signal.SIGINT, signal_handler)
+
     data = ""
     try:
         while True:
