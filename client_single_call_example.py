@@ -24,7 +24,8 @@ def robot2_client_onetime(server_ip):
             data = client_socket.recv(1024).decode()
             if not data:
                 break
-            print("Received GPS Position from DDBoat 17: {}".format(data))
+            last_two_chars = server_ip[-2:]
+            print("Received GPS Position from DDBoat {}: {}".format(last_two_chars,data))
             break
     except Exception as e:
         print("Client error: {}".format(e))
@@ -33,9 +34,13 @@ def robot2_client_onetime(server_ip):
     return data
 
 if __name__ == "__main__":
+    server_ip = "172.20.25.217"
+    try:
+        server_ip = sys.argv[1]
+    except:
+        pass
     # IP address of the server (e.g. 172.20.25.217 for DDBoat 17)
-    gps_pos = robot2_client_onetime("172.20.25.217")
-    #gps_pos = robot2_client_onetime("172.20.25.221") # test ddboat
+    gps_pos = robot2_client_onetime(server_ip)
     print ("GPS Position",gps_pos)
 
 

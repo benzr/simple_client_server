@@ -18,13 +18,14 @@ def handle_client(conn, addr, gps):
     
     try:
         while True:
-            rmc_ok, rmc_data = gps.read_rmc_non_blocking()
-            if rmc_ok:
-                print ("RMC Data",rmc_data,rmc_ok)
-                gps_position = "%f;%s;%f;%s\0" % (rmc_data[0], rmc_data[1], rmc_data[2], rmc_data[3])
+            # rmc_ok, rmc_data = gps.read_rmc_non_blocking()
+            # if rmc_ok:
+            #     print ("RMC Data",rmc_data,rmc_ok)
+            #     gps_position = "%f;%s;%f;%s\0" % (rmc_data[0], rmc_data[1], rmc_data[2], rmc_data[3])
             try:
                 conn.sendall(gps_position.encode())
                 print("Sent GPS Position to {}: {}".format(addr, gps_position))
+                break
             except (socket.error, BrokenPipeError):
                 print("Client {} disconnected unexpectedly.".format(addr))
                 break  # Exit loop when client disconnects
@@ -32,6 +33,7 @@ def handle_client(conn, addr, gps):
     except Exception as e:
         print("Server error with {}: {}".format(addr, e))
     finally:
+        print ("Coonection closed with {}".format(addr))
         conn.close()
 
 
