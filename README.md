@@ -1,8 +1,8 @@
-#### very simple GPS position servere from DDBoat 17
+#### very simple server to get GPS fix (position) of a DDBoat
 
-In your code, you can use the function **robot2_client_onetime(server_ip)** in the example program **client_single_call_example.py**
+Example is given with DDboat 17
 
-**server_ip** is the IP of the server (in this case DDBoat 17)
+In your code, you can use the function **robot2_client_onetime(server_ip)**. an application is given  in the example program **client_single_call_example.py** with **server_ip** is the IP of the server (in this case DDBoat 17)
 
 
 Files are :
