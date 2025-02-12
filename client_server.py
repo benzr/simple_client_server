@@ -42,7 +42,7 @@ def handle_client(conn, addr, gps):
 def robot1_server():
     sys.path.append('/home/pi/git/drivers-ddboat-v2')
     import gps_driver_v2 as gps_drv
-    gps = gps_drv.GpsIO()
+    gps = gps_drv.GpsIO(tty_dev=1)
     gps.set_filter_speed("0")
     server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server_socket.bind(('0.0.0.0', 5000))  # Listen on all available interfaces

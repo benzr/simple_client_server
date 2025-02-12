@@ -42,7 +42,7 @@ def robot1_server():
     gps_position = "0.0;N;0.0;E\0"
     sys.path.append('/home/pi/git/drivers-ddboat-v2')
     import gps_driver_v2 as gps_drv
-    gps = gps_drv.GpsIO()
+    gps = gps_drv.GpsIO(tty_dev=1)
     gps.set_filter_speed("0")
 
     def gps_reading_thread():

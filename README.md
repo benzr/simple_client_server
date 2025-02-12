@@ -22,6 +22,13 @@ python3 client_single_call_example.py 172.20.25.202
 
 #### creating a server on your ddboat
 
+Note : the GPS data are taken for **/dev/ttyGPS1** so that the use of **/dev/ttyGPS0** by your control program is not disturbed.
+This is done at the creation of **gps** object:
+```python
+gps = gps_drv.GpsIO(tty_dev=1)
+```
+
+
 To create a server, you just need to use **client_server.py**. You can remove the functions **robot2_client_loop(server_ip)** and **robot2_client_onetime(server_ip)** as we do no need them for the server part.
 
 It is possible to start the server as a service (or daemon) on linux.
