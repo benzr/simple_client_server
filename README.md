@@ -1,4 +1,4 @@
-#### very simple server to get GPS fix (position) of a DDBoat
+#### very simple server to get GPS fix (position) of another DDBoat
 
 Example is given with DDboat 17
 
