@@ -74,3 +74,8 @@ If all is working well, the service can be automatically started at the boot of 
 ```bash 
 sudo  systemctl enable gps-server.service
 ```
+When the service is executed, all the printed information are in a log file (or journal file), you can get
+the last 25 log lines by typing :
+```bash
+journalctl -u gps-server.service -n 25
+```
