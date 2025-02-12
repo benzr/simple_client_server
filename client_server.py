@@ -40,7 +40,7 @@ def handle_client(conn, addr, gps):
         conn.close()
 
 def robot1_server():
-    sys.path.append('../drivers-ddboat-v2')
+    sys.path.append('/home/pi/git/drivers-ddboat-v2')
     import gps_driver_v2 as gps_drv
     gps = gps_drv.GpsIO()
     gps.set_filter_speed("0")

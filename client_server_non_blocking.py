@@ -33,14 +33,14 @@ def handle_client(conn, addr, gps):
     except Exception as e:
         print("Server error with {}: {}".format(addr, e))
     finally:
-        print ("Coonection closed with {}".format(addr))
+        print ("Connection closed with {}".format(addr))
         conn.close()
 
 
 def robot1_server():
     global gps_position
     gps_position = "0.0;N;0.0;E\0"
-    sys.path.append('../drivers-ddboat-v2')
+    sys.path.append('/home/pi/git/drivers-ddboat-v2')
     import gps_driver_v2 as gps_drv
     gps = gps_drv.GpsIO()
     gps.set_filter_speed("0")
@@ -115,7 +115,8 @@ def robot2_client_onetime(server_ip):
             data = client_socket.recv(1024).decode()
             if not data:
                 break
-            print("Received GPS Position from DDBoat 17: {}".format(data))
+            last_two_chars = server_ip[-2:]
+            print("Received GPS Position from DDBoat {}: {}".format(last_two_chars,data))
             break
     except Exception as e:
         print("Client error: {}".format(e))

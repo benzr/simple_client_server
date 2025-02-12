@@ -9,7 +9,8 @@ import signal
 def robot2_client_onetime(server_ip):
     client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     client_socket.connect((server_ip, 5000))
-    print("Connected to DDBoat 17 (Server)")
+    last_two_chars = server_ip[-2:]
+    print("Connected to DDBoat {} (Server)".format(last_two_chars))
 
     # def signal_handler(sig, frame):
     #     print("Closing client connection gracefully...")
@@ -24,7 +25,6 @@ def robot2_client_onetime(server_ip):
             data = client_socket.recv(1024).decode()
             if not data:
                 break
-            last_two_chars = server_ip[-2:]
             print("Received GPS Position from DDBoat {}: {}".format(last_two_chars,data))
             break
     except Exception as e:

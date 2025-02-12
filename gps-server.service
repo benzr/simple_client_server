@@ -1,0 +1,10 @@
+[Unit]
+Description=GPS Server
+After=multi-user.target
+
+[Service]
+Type=idle
+ExecStart=/usr/bin/python3 /home/pi/git/simple_client_server/client_server_non_blocking.py
+
+[Install]
+WantedBy=multi-user.target
